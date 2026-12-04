@@ -1,9 +1,60 @@
 const form = document.getElementById("orderForm");
 
-// URL Google Apps Script
+// Google Apps Script Web App
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFC98nEO_8ZKLimD5mnQSmgALJaGUlyyOpSWki-8sk9C2m53CXR-wDL7pz7k5ZTIVtWw/exec";
-const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2 MB
 
+const MAX_FILE_SIZE = 2 * 1024 * 1024;
+
+// ELEMENTS
+const pembayaranSelect = document.getElementById("pembayaran");
+const qrisSection = document.getElementById("qrisSection");
+const transferSection = document.getElementById("transferSection");
+const fileInput = document.getElementById("buktiPembayaran");
+const fileNameDisplay = document.getElementById("fileName");
+const copyButton = document.getElementById("copyAccount");
+
+// PAYMENT DISPLAY
+function updatePaymentDisplay() {
+    const payment = pembayaranSelect.value;
+
+    qrisSection.hidden = payment !== "QRIS";
+    transferSection.hidden = payment !== "Transfer SeaBank";
+}
+
+pembayaranSelect.addEventListener("change", updatePaymentDisplay);
+
+// COPY BANK ACCOUNT
+copyButton.addEventListener("click", async function() {
+    const accountNumber = "901052733550";
+
+    try {
+        await navigator.clipboard.writeText(accountNumber);
+
+        copyButton.textContent = "Tersalin!";
+
+        setTimeout(() => {
+            copyButton.textContent = "Salin";
+        }, 2000);
+
+    } catch (error) {
+        alert("Gagal menyalin nomor rekening. Silakan salin manual: " + accountNumber);
+    }
+});
+
+// FILE NAME DISPLAY
+fileInput.addEventListener("change", function() {
+    const file = fileInput.files[0];
+
+    if (!file) {
+        fileNameDisplay.textContent =
+            "JPG, PNG atau gambar lainnya • Maks. 2 MB";
+        return;
+    }
+
+    fileNameDisplay.textContent = file.name;
+});
+
+// FORM SUBMISSION
 form.addEventListener("submit", async function(event) {
     event.preventDefault();
 
@@ -13,15 +64,15 @@ form.addEventListener("submit", async function(event) {
     const kodePos = document.getElementById("kodePos").value.trim();
 
     const ukuran = document.getElementById("ukuran").value;
-    const pembayaran = document.getElementById("pembayaran").value;
+    const pembayaran = pembayaranSelect.value;
     const pengambilan = document.getElementById("pengambilan").value;
 
     const agreement = document.getElementById("agreement").checked;
-    const fileInput = document.getElementById("buktiPembayaran");
     const file = fileInput.files[0];
 
+    // VALIDATION
     if (!nama || !telepon || !ukuran || !pembayaran || !pengambilan) {
-        alert("Mohon lengkapi data wajib!");
+        alert("Mohon lengkapi seluruh data wajib!");
         return;
     }
 
@@ -45,13 +96,17 @@ form.addEventListener("submit", async function(event) {
         return;
     }
 
+    // READ IMAGE
     const reader = new FileReader();
+
+    const button = form.querySelector('button[type="submit"]');
 
     reader.onload = async function() {
         const base64 = reader.result.split(",")[1];
 
         const data = new URLSearchParams();
 
+        // DATA ORDER
         data.append("name", nama);
         data.append("phone", telepon);
         data.append("address", alamat);
@@ -60,14 +115,13 @@ form.addEventListener("submit", async function(event) {
         data.append("size", ukuran);
         data.append("pickup", pengambilan);
 
+        // PAYMENT PROOF
         data.append("fileName", file.name);
         data.append("mimeType", file.type);
         data.append("fileData", base64);
 
-        const button = form.querySelector('button[type="submit"]');
-
         button.disabled = true;
-        button.textContent = "Mengirim Pesanan...";
+        button.innerHTML = "<span>Mengirim Pesanan...</span>";
 
         try {
             await fetch(SCRIPT_URL, {
@@ -78,24 +132,40 @@ form.addEventListener("submit", async function(event) {
 
             alert(
                 "Permintaan pengiriman telah dilakukan. " +
-                "Silakan cek konfirmasi dari admin."
+                "Silakan cek konfirmasi pesanan dari admin."
             );
 
             form.reset();
+            updatePaymentDisplay();
+
+            fileNameDisplay.textContent =
+                "JPG, PNG atau gambar lainnya • Maks. 2 MB";
 
         } catch (error) {
-            alert("Terjadi kesalahan saat mengirim pesanan.");
-            console.error(error);
+            console.error("Order Error:", error);
+
+            alert(
+                "Terjadi kesalahan saat mengirim pesanan. " +
+                "Silakan coba kembali."
+            );
 
         } finally {
             button.disabled = false;
-            button.textContent = "Pesan Sekarang";
+            button.innerHTML =
+                "<span>Pesan Sekarang</span><span>↗</span>";
         }
     };
 
     reader.onerror = function() {
         alert("Gagal membaca file gambar.");
+
+        button.disabled = false;
+        button.innerHTML =
+            "<span>Pesan Sekarang</span><span>↗</span>";
     };
 
     reader.readAsDataURL(file);
 });
+
+// INITIAL DISPLAY
+updatePaymentDisplay();

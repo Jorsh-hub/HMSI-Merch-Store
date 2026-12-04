@@ -1,18 +1,22 @@
-
 const form = document.getElementById("orderForm");
 
-// Masukkan URL Web App milikmu di sini
+// Masukkan URL Google Apps Script milikmu
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFC98nEO_8ZKLimD5mnQSmgALJaGUlyyOpSWki-8sk9C2m53CXR-wDL7pz7k5ZTIVtWw/exec";
 
 form.addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    const name = document.getElementById("name").value.trim();
-    const phone = document.getElementById("phone").value.trim();
+    // Mengambil data dari HTML
+    const nama = document.getElementById("nama").value.trim();
+    const telepon = document.getElementById("telepon").value.trim();
+    const ukuran = document.getElementById("ukuran").value;
+    const pembayaran = document.getElementById("pembayaran").value;
+    const pengambilan = document.getElementById("pengambilan").value;
     const agreement = document.getElementById("agreement").checked;
 
-    if (!name || !phone) {
-        alert("Nama dan nomor telepon wajib diisi!");
+    // Validasi
+    if (!nama || !telepon || !ukuran || !pembayaran || !pengambilan) {
+        alert("Mohon lengkapi semua data pemesanan!");
         return;
     }
 
@@ -21,15 +25,16 @@ form.addEventListener("submit", async function(event) {
         return;
     }
 
+    // Menyiapkan data untuk Google Sheets
     const data = new URLSearchParams();
 
-    data.append("name", name);
-    data.append("phone", phone);
-    data.append("address", document.getElementById("address").value);
-    data.append("postalCode", document.getElementById("postalCode").value);
-    data.append("payment", document.getElementById("payment").value);
-    data.append("size", document.getElementById("size").value);
-    data.append("pickup", document.getElementById("pickup").value);
+    data.append("name", nama);
+    data.append("phone", telepon);
+    data.append("address", "");
+    data.append("postalCode", "");
+    data.append("payment", pembayaran);
+    data.append("size", ukuran);
+    data.append("pickup", pengambilan);
 
     try {
         await fetch(SCRIPT_URL, {
@@ -38,11 +43,12 @@ form.addEventListener("submit", async function(event) {
             body: data
         });
 
-        alert("Permintaan pesanan telah dikirim. Tunggu konfirmasi admin.");
+        alert("Permintaan pesanan telah dikirim. Silakan tunggu konfirmasi admin.");
+
         form.reset();
 
     } catch (error) {
-        alert("Gagal mengirim pesanan. Silakan coba lagi.");
+        alert("Terjadi kesalahan saat mengirim pesanan.");
         console.error(error);
     }
 });

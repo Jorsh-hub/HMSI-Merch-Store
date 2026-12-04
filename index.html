@@ -2,85 +2,90 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>HMSI Merchandise Store</title>
+    <title>HMSI Merchandise Store</title>
 
-  <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <header>
-    <h2>HMSI MERCH STORE</h2>
-    <p>Official Merchandise HMSI</p>
-  </header>
+    <header>
+        <h2>HMSI MERCH STORE</h2>
+        <p>Official Merchandise HMSI</p>
+    </header>
 
-  <main>
+    <main>
 
-    <section class="product">
-      <h1>WEAR YOUR IDENTITY.</h1>
+        <section class="product">
+            <h1>WEAR YOUR IDENTITY.</h1>
 
-      <p>HMSI Merchandise Collection</p>
+            <p>HMSI Merchandise Collection</p>
 
-      <h2>Merchandise Bundle</h2>
+            <h2>Merchandise Bundle</h2>
 
-      <ul>
-        <li>1 T-shirt</li>
-        <li>1 Sticker</li>
-        <li>1 Poster</li>
-      </ul>
+            <ul>
+                <li>1 T-shirt</li>
+                <li>1 Sticker</li>
+                <li>1 Poster</li>
+            </ul>
 
-      <h3>Rp85.000 - Rp88.000</h3>
-      <p>Minimum order: 12 pcs</p>
-    </section>
+            <h3>Rp85.000 - Rp88.000</h3>
+            <p>Minimum order: 12 pcs</p>
+        </section>
 
-    <section class="order">
-      <h2>Order Form</h2>
+        <section class="order">
+            <h2>Order Form</h2>
 
-      <form id="orderForm">
+            <form id="orderForm">
 
-        <label>Nama Lengkap</label>
-        <input type="text" id="nama" required>
+                <label>Nama Lengkap</label>
+                <input type="text" id="nama" required>
 
-        <label>Nomor WhatsApp</label>
-        <input type="tel" id="telepon" required>
+                <label>Nomor WhatsApp</label>
+                <input type="tel" id="telepon" required>
 
-        <label>Ukuran Kaos</label>
-        <select id="ukuran" required>
-          <option value="">Pilih ukuran</option>
-          <option>S</option>
-          <option>M</option>
-          <option>L</option>
-          <option>XL</option>
-          <option>XXL</option>
-        </select>
+                <label>Ukuran Kaos</label>
+                <select id="ukuran" required>
+                    <option value="">Pilih ukuran</option>
+                    <option>S</option>
+                    <option>M</option>
+                    <option>L</option>
+                    <option>XL</option>
+                    <option>XXL</option>
+                </select>
 
-        <label>Metode Pembayaran</label>
-        <select id="pembayaran" required>
-          <option value="">Pilih pembayaran</option>
-          <option>QRIS</option>
-          <option>Cash</option>
-        </select>
+                <label>Metode Pembayaran</label>
+                <select id="pembayaran" required>
+                    <option value="">Pilih pembayaran</option>
+                    <option>QRIS</option>
+                    <option>Cash</option>
+                </select>
 
-        <label>Pengambilan Pesanan</label>
-        <select id="pengambilan" required>
-          <option value="">Pilih pengambilan</option>
-          <option>On site</option>
-          <option>Pengiriman</option>
-        </select>
+                <label>Pengambilan Pesanan</label>
+                <select id="pengambilan" required>
+                    <option value="">Pilih pengambilan</option>
+                    <option>On site</option>
+                    <option>Pengiriman</option>
+                </select>
 
-        <button type="submit">
-          Submit Order
-        </button>
+                <label>
+                    <input type="checkbox" id="agreement" required>
+                    Saya menyetujui ketentuan pemesanan merchandise HMSI.
+                </label>
 
-      </form>
-    </section>
+                <button type="submit">
+                    Pesan Sekarang
+                </button>
 
-  </main>
+            </form>
+        </section>
 
-  <script src="script.js"></script>
+    </main>
+
+    <script src="script.js"></script>
 
 </body>
 </html>

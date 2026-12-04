@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -46,6 +47,14 @@
                 <label>Nomor WhatsApp</label>
                 <input type="tel" id="telepon" required>
 
+                <!-- TAMBAHAN: ALAMAT -->
+                <label>Alamat (Opsional)</label>
+                <textarea id="alamat" placeholder="Masukkan alamat pengiriman"></textarea>
+
+                <!-- TAMBAHAN: KODE POS -->
+                <label>Kode Pos (Opsional)</label>
+                <input type="text" id="kodePos" placeholder="Masukkan kode pos">
+
                 <label>Ukuran Kaos</label>
                 <select id="ukuran" required>
                     <option value="">Pilih ukuran</option>
@@ -62,6 +71,21 @@
                     <option>QRIS</option>
                     <option>Cash</option>
                 </select>
+
+                <!-- TAMBAHAN: BARCODE QRIS -->
+                <div id="qrisSection">
+                    <label>Barcode QRIS</label>
+                    <p>Barcode QRIS akan ditampilkan di bagian ini.</p>
+                    <!-- Tambahkan gambar QRIS setelah file tersedia -->
+                </div>
+
+                <!-- TAMBAHAN: UPLOAD BUKTI -->
+                <label>Upload Bukti Pembayaran</label>
+                <input
+                    type="file"
+                    id="buktiPembayaran"
+                    accept="image/*"
+                >
 
                 <label>Pengambilan Pesanan</label>
                 <select id="pengambilan" required>

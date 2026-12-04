@@ -1,114 +1,405 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101c35">
 
     <title>HMSI Merchandise Store</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header>
-        <h2>HMSI MERCH STORE</h2>
-        <p>Official Merchandise HMSI</p>
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="#home" class="brand">
+            <div class="brand-logo">H</div>
+            <div class="brand-text">
+                <strong>HMSI MERCH</strong>
+                <span>OFFICIAL STORE</span>
+            </div>
+        </a>
+
+        <nav class="nav-menu">
+            <a href="#home" class="active">Beranda</a>
+            <a href="#product">Produk</a>
+            <a href="#size-chart">Size Chart</a>
+            <a href="#order">Pemesanan</a>
+        </nav>
+
+        <a href="#order" class="nav-cta">Order Now <span>↗</span></a>
     </header>
 
     <main>
 
-        <section class="product">
-            <h1>WEAR YOUR IDENTITY.</h1>
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <span class="eyebrow">
+                    <span class="live-dot"></span>
+                    HMSI OFFICIAL MERCHANDISE
+                </span>
 
-            <p>HMSI Merchandise Collection</p>
+                <h1>WEAR YOUR<br><span>IDENTITY.</span></h1>
 
-            <h2>Merchandise Bundle</h2>
+                <p>
+                    More than just merchandise.
+                    Show your identity, represent your community,
+                    and be part of the HMSI journey.
+                </p>
 
-            <ul>
-                <li>1 T-shirt</li>
-                <li>1 Sticker</li>
-                <li>1 Poster</li>
-            </ul>
-
-            <h3>Rp85.000 - Rp88.000</h3>
-            <p>Minimum order: 12 pcs</p>
-        </section>
-
-        <section class="order">
-            <h2>Order Form</h2>
-
-            <form id="orderForm">
-
-                <label>Nama Lengkap</label>
-                <input type="text" id="nama" required>
-
-                <label>Nomor WhatsApp</label>
-                <input type="tel" id="telepon" required>
-
-                <!-- TAMBAHAN: ALAMAT -->
-                <label>Alamat (Opsional)</label>
-                <textarea id="alamat" placeholder="Masukkan alamat pengiriman"></textarea>
-
-                <!-- TAMBAHAN: KODE POS -->
-                <label>Kode Pos (Opsional)</label>
-                <input type="text" id="kodePos" placeholder="Masukkan kode pos">
-
-                <label>Ukuran Kaos</label>
-                <select id="ukuran" required>
-                    <option value="">Pilih ukuran</option>
-                    <option>S</option>
-                    <option>M</option>
-                    <option>L</option>
-                    <option>XL</option>
-                    <option>XXL</option>
-                </select>
-
-                <label>Metode Pembayaran</label>
-                <select id="pembayaran" required>
-                    <option value="">Pilih pembayaran</option>
-                    <option>QRIS</option>
-                    <option>Cash</option>
-                </select>
-
-                <!-- TAMBAHAN: BARCODE QRIS -->
-                <div id="qrisSection">
-                    <label>Barcode QRIS</label>
-                    <p>Barcode QRIS akan ditampilkan di bagian ini.</p>
-                    <!-- Tambahkan gambar QRIS setelah file tersedia -->
+                <div class="hero-actions">
+                    <a href="#product" class="btn-primary">Explore Collection ↗</a>
+                    <a href="#order" class="btn-secondary">Order Now</a>
                 </div>
 
-                <!-- TAMBAHAN: UPLOAD BUKTI -->
-                <label>Upload Bukti Pembayaran</label>
-                <input
-                    type="file"
-                    id="buktiPembayaran"
-                    accept="image/*"
-                >
+                <div class="hero-note">
+                    <span>✦</span> Official Merchandise HMSI
+                </div>
+            </div>
 
-                <label>Pengambilan Pesanan</label>
-                <select id="pengambilan" required>
-                    <option value="">Pilih pengambilan</option>
-                    <option>On site</option>
-                    <option>Pengiriman</option>
-                </select>
+            <div class="hero-visual">
+                <div class="hero-circle"></div>
+                <div class="hero-placeholder">
+                    <div class="placeholder-icon">✦</div>
+                    <strong>HMSI COLLECTION</strong>
+                    <span>Product visual coming soon</span>
+                    <small>DESIGN PREVIEW</small>
+                </div>
+                <div class="floating-tag">EST. HMSI</div>
+                <div class="hero-number">01 / 01</div>
+            </div>
+        </section>
 
-                <label>
-                    <input type="checkbox" id="agreement" required>
-                    Saya menyetujui ketentuan pemesanan merchandise HMSI.
-                </label>
+        <!-- PRODUCT -->
+        <section class="section product-section" id="product">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">01 — THE COLLECTION</span>
+                    <h2>Our Merchandise</h2>
+                    <p>One bundle, a whole lot of identity.</p>
+                </div>
+                <span class="collection-tag">HMSI COLLECTION</span>
+            </div>
 
-                <button type="submit">
-                    Pesan Sekarang
-                </button>
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="product-image-inner">
+                        <span class="image-placeholder-icon">✦</span>
+                        <strong>PRODUCT PREVIEW</strong>
+                        <span>Gambar merchandise akan ditampilkan di sini</span>
+                        <small>COMING SOON</small>
+                    </div>
+                    <span class="product-badge">OFFICIAL MERCH</span>
+                </div>
 
-            </form>
+                <div class="product-info">
+                    <span class="product-category">HMSI • LIMITED COLLECTION</span>
+                    <h3>Merchandise Bundle</h3>
+                    <p class="product-description">
+                        Tunjukkan identitasmu sebagai bagian dari
+                        keluarga besar Sistem Informasi.
+                    </p>
+
+                    <div class="bundle-list">
+                        <div><span>01</span> 1 T-Shirt</div>
+                        <div><span>02</span> 1 Sticker</div>
+                        <div><span>03</span> 1 Poster</div>
+                    </div>
+
+                    <div class="price-area">
+                        <div>
+                            <span class="price-label">PRICE RANGE</span>
+                            <h4>Rp85.000 <small>– Rp88.000</small></h4>
+                        </div>
+                        <span class="minimum-order">MIN. 12 PCS</span>
+                    </div>
+
+                    <a href="#order" class="btn-primary product-order">
+                        Pesan Merchandise <span>↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- DESIGN PREVIEW -->
+        <section class="section design-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">02 — PRODUCT DETAILS</span>
+                    <h2>Design Preview</h2>
+                    <p>Lihat detail desain merchandise sebelum memesan.</p>
+                </div>
+            </div>
+
+            <div class="design-grid">
+                <div class="design-card">
+                    <div class="design-placeholder">
+                        <div class="placeholder-icon">▧</div>
+                        <strong>FRONT VIEW</strong>
+                        <span>Area gambar desain bagian depan</span>
+                        <small>IMAGE PLACEHOLDER</small>
+                    </div>
+                    <div class="design-caption">
+                        <strong>Front Design</strong>
+                        <span>Desain tampak depan</span>
+                    </div>
+                </div>
+
+                <div class="design-card">
+                    <div class="design-placeholder">
+                        <div class="placeholder-icon">▧</div>
+                        <strong>BACK VIEW</strong>
+                        <span>Area gambar desain bagian belakang</span>
+                        <small>IMAGE PLACEHOLDER</small>
+                    </div>
+                    <div class="design-caption">
+                        <strong>Back Design</strong>
+                        <span>Desain tampak belakang</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SIZE CHART -->
+        <section class="section size-section" id="size-chart">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">03 — FIND YOUR FIT</span>
+                    <h2>Size Guide</h2>
+                    <p>Pastikan ukuran yang kamu pilih sudah sesuai.</p>
+                </div>
+            </div>
+
+            <div class="size-card">
+                <div class="size-placeholder">
+                    <div class="placeholder-icon">↔</div>
+                    <strong>SIZE CHART IMAGE</strong>
+                    <span>Area gambar tabel ukuran merchandise</span>
+                    <small>SIZE GUIDE COMING SOON</small>
+                </div>
+                <div class="size-note">
+                    <span>ⓘ</span>
+                    <p>
+                        Silakan periksa panduan ukuran sebelum melakukan
+                        pemesanan. Gambar size chart resmi akan ditambahkan
+                        setelah tersedia.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ORDER -->
+        <section class="section order-section" id="order">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">04 — MAKE IT YOURS</span>
+                    <h2>Place Your Order</h2>
+                    <p>Lengkapi informasi berikut untuk melakukan pemesanan.</p>
+                </div>
+                <span class="secure-tag">● SECURE ORDER FORM</span>
+            </div>
+
+            <div class="order-layout">
+
+                <div class="order-sidebar">
+                    <div class="sidebar-card">
+                        <span class="sidebar-number">01</span>
+                        <h3>Personal Information</h3>
+                        <p>Masukkan informasi pemesan dengan benar.</p>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <span class="sidebar-number">02</span>
+                        <h3>Payment</h3>
+                        <p>Pilih metode pembayaran yang tersedia.</p>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <span class="sidebar-number">03</span>
+                        <h3>Confirmation</h3>
+                        <p>Unggah bukti pembayaran dan kirim pesanan.</p>
+                    </div>
+
+                    <div class="help-card">
+                        <span>NEED HELP?</span>
+                        <strong>Contact HMSI Merchandise Team</strong>
+                        <p>Hubungi admin apabila mengalami kendala pemesanan.</p>
+                    </div>
+                </div>
+
+                <div class="order-card">
+                    <form id="orderForm">
+
+                        <div class="form-heading">
+                            <h3>Order Information</h3>
+                            <span>* Wajib diisi</span>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="field full">
+                                <label for="nama">Nama Lengkap <b>*</b></label>
+                                <input type="text" id="nama"
+                                    placeholder="Masukkan nama lengkap" required>
+                            </div>
+
+                            <div class="field full">
+                                <label for="telepon">Nomor WhatsApp <b>*</b></label>
+                                <input type="tel" id="telepon"
+                                    placeholder="Contoh: 08xxxxxxxxxx" required>
+                            </div>
+
+                            <div class="field full">
+                                <label for="alamat">Alamat <span>(Opsional)</span></label>
+                                <textarea id="alamat"
+                                    placeholder="Masukkan alamat pengiriman"></textarea>
+                            </div>
+
+                            <div class="field">
+                                <label for="kodePos">Kode Pos <span>(Opsional)</span></label>
+                                <input type="text" id="kodePos"
+                                    placeholder="Kode pos">
+                            </div>
+
+                            <div class="field">
+                                <label for="ukuran">Ukuran Kaos <b>*</b></label>
+                                <select id="ukuran" required>
+                                    <option value="">Pilih ukuran</option>
+                                    <option value="S">S</option>
+                                    <option value="M">M</option>
+                                    <option value="L">L</option>
+                                    <option value="XL">XL</option>
+                                    <option value="XXL">XXL</option>
+                                </select>
+                            </div>
+
+                            <div class="field full">
+                                <label for="pembayaran">Metode Pembayaran <b>*</b></label>
+                                <select id="pembayaran" required>
+                                    <option value="">Pilih metode pembayaran</option>
+                                    <option value="QRIS">QRIS</option>
+                                    <option value="Transfer SeaBank">Transfer SeaBank</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- QRIS -->
+                        <div id="qrisSection" class="payment-panel" hidden>
+                            <div class="payment-panel-heading">
+                                <span>PAYMENT METHOD</span>
+                                <strong>QRIS Payment</strong>
+                            </div>
+
+                            <div class="payment-placeholder">
+                                <div class="placeholder-icon">▦</div>
+                                <strong>QRIS CODE</strong>
+                                <span>Barcode QRIS akan ditampilkan di sini</span>
+                                <small>QRIS IMAGE COMING SOON</small>
+                            </div>
+
+                            <p class="payment-hint">
+                                Silakan pindai barcode QRIS resmi HMSI
+                                setelah gambar tersedia.
+                            </p>
+                        </div>
+
+                        <!-- TRANSFER -->
+                        <div id="transferSection" class="payment-panel transfer-panel" hidden>
+                            <div class="payment-panel-heading">
+                                <span>PAYMENT METHOD</span>
+                                <strong>Bank Transfer</strong>
+                            </div>
+
+                            <div class="bank-card">
+                                <div class="bank-top">
+                                    <span>SEABANK</span>
+                                    <span class="bank-symbol">S</span>
+                                </div>
+
+                                <span class="account-label">NOMOR REKENING</span>
+
+                                <div class="account-number">
+                                    <strong id="accountNumber">901052733550</strong>
+                                    <button type="button" id="copyAccount"
+                                        class="copy-button">Salin</button>
+                                </div>
+
+                                <span class="bank-caption">
+                                    SeaBank • HMSI Merchandise Payment
+                                </span>
+                            </div>
+
+                            <p class="payment-hint">
+                                Pastikan nomor rekening sudah benar sebelum
+                                melakukan transfer.
+                            </p>
+                        </div>
+
+                        <!-- UPLOAD -->
+                        <div class="field full upload-field">
+                            <label for="buktiPembayaran">
+                                Bukti Pembayaran <b>*</b>
+                            </label>
+                            <label class="upload-box" for="buktiPembayaran">
+                                <span class="upload-icon">↑</span>
+                                <strong>Pilih gambar bukti pembayaran</strong>
+                                <span id="fileName">JPG, PNG atau gambar lainnya • Maks. 2 MB</span>
+                            </label>
+                            <input type="file" id="buktiPembayaran"
+                                accept="image/*" required>
+                        </div>
+
+                        <!-- PICKUP -->
+                        <div class="field full">
+                            <label for="pengambilan">Pengambilan Pesanan <b>*</b></label>
+                            <select id="pengambilan" required>
+                                <option value="">Pilih metode pengambilan</option>
+                                <option value="On site">On site</option>
+                                <option value="Pengiriman">Pengiriman</option>
+                            </select>
+                        </div>
+
+                        <div class="agreement-box">
+                            <input type="checkbox" id="agreement" required>
+                            <label for="agreement">
+                                Saya menyetujui ketentuan dan spesifikasi
+                                pemesanan merchandise HMSI.
+                            </label>
+                        </div>
+
+                        <button type="submit" class="submit-button">
+                            <span>Pesan Sekarang</span>
+                            <span>↗</span>
+                        </button>
+
+                        <p class="form-footnote">
+                            Dengan mengirim pesanan, kamu menyatakan bahwa
+                            informasi yang diberikan sudah benar.
+                        </p>
+
+                    </form>
+                </div>
+            </div>
         </section>
 
     </main>
 
-    <script src="script.js"></script>
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-main">
+            <div>
+                <strong>HMSI MERCH STORE</strong>
+                <p>Wear Your Identity. Represent Your Community.</p>
+            </div>
+            <a href="#home">Back to top ↑</a>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 HMSI Merchandise Store</span>
+            <span>Himpunan Mahasiswa Sistem Informasi</span>
+        </div>
+    </footer>
 
+    <script src="script.js"></script>
 </body>
 </html>
